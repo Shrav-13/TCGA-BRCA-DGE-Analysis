@@ -132,3 +132,17 @@ ego <- enrichGO(
 
 dotplot(ego, showCategory = 20,
         title = 'GO Biological Process Enrichment')
+
+# GO enrichment: downregulated genes
+down_genes <- res_df %>%
+  filter(!is.na(padj), padj < 0.05, log2FoldChange < -1) %>%
+  pull(gene)
+down_genes_clean <- sub("\\..*", "", down_genes)
+gene_ids_down <- bitr(down_genes_clean, fromType = 'ENSEMBL',
+                      toType = 'ENTREZID', OrgDb = org.Hs.eg.db)
+ego_down <- enrichGO(gene = gene_ids_down$ENTREZID, OrgDb = org.Hs.eg.db,
+                     ont = 'BP', pAdjustMethod = 'BH',
+                     pvalueCutoff = 0.05, readable = TRUE)
+dotplot(ego_down, showCategory = 20,
+        title = 'GO biological processes: downregulated in tumour')
+

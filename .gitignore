@@ -1,0 +1,6 @@
+GDCdata/
+*.tar.gz
+MANIFEST.txt
+.Rhistory
+.RData
+.DS_Store
